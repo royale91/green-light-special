@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Green Light Special — Trade a System, Not Your Emotions</title>
+<style>
+  :root{ --bg:#06080c; --card:#0e131b; --line:#1d2531; --fg:#eef2f6; --dim:#8b97a6;
+         --green:#00c853; --greend:#0a7a32; --gold:#ffc400; --red:#ff1744; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--fg); font-family:"Helvetica Neue",Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 22px;}
+  .btn{display:inline-block; background:var(--green); color:#04210f; font-weight:800; letter-spacing:.02em;
+       padding:15px 30px; border-radius:12px; font-size:16px; transition:transform .15s, box-shadow .2s;
+       box-shadow:0 8px 30px rgba(0,200,83,.35);}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 12px 40px rgba(0,200,83,.5);}
+  .btn.ghost{background:transparent; color:var(--fg); border:1px solid var(--line); box-shadow:none;}
+
+  /* nav */
+  header{position:sticky; top:0; z-index:50; background:rgba(6,8,12,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:15px 0;}
+  .logo{font-weight:800; letter-spacing:.18em; font-size:17px;}
+  .logo .dot{color:var(--green);}
+  nav .links{display:flex; gap:26px; align-items:center;}
+  nav .links a{color:var(--dim); font-size:14px;}
+  nav .links a:hover{color:var(--fg);}
+  @media(max-width:760px){ nav .links a:not(.btn){display:none;} }
+
+  /* hero */
+  .hero{text-align:center; padding:80px 0 50px; background:radial-gradient(1200px 500px at 50% -10%, rgba(0,200,83,.14), transparent 70%);}
+  .pill{display:inline-block; border:1px solid var(--line); color:var(--green); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; padding:7px 15px; border-radius:30px; margin-bottom:22px;}
+  .hero h1{font-size:54px; line-height:1.05; letter-spacing:-.02em; margin-bottom:18px;}
+  .hero h1 .g{color:var(--green);}
+  .hero p.sub{font-size:19px; color:var(--dim); max-width:640px; margin:0 auto 30px;}
+  .hero .cta-row{display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap;}
+  .hero .micro{color:var(--dim); font-size:13px; margin-top:16px;}
+
+  section{padding:64px 0; border-top:1px solid var(--line);}
+  .eyebrow{color:var(--green); font-size:13px; letter-spacing:.16em; text-transform:uppercase; text-align:center; margin-bottom:10px;}
+  h2{font-size:34px; text-align:center; letter-spacing:-.01em; margin-bottom:12px;}
+  .lead{color:var(--dim); text-align:center; max-width:680px; margin:0 auto 38px; font-size:17px;}
+
+  .grid{display:grid; gap:18px;}
+  .g3{grid-template-columns:repeat(3,1fr);} .g2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:820px){ .g3,.g2{grid-template-columns:1fr;} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px;}
+  .card h3{font-size:18px; margin-bottom:8px;} .card p{color:var(--dim); font-size:15px;}
+  .card .ic{font-size:26px; margin-bottom:12px; display:block;}
+
+  .fig{background:#0a0e14; border:1px solid var(--line); border-radius:14px; padding:14px; margin:10px 0;}
+  .cap{color:var(--dim); font-size:13.5px; text-align:center; margin-top:8px;}
+
+  .lights{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:10px;}
+  .light{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 24px; min-width:210px;}
+  .light .b{width:14px; height:14px; border-radius:50%; background:var(--green); display:inline-block; margin-right:8px; box-shadow:0 0 12px var(--green);}
+  .light h4{font-size:16px; display:flex; align-items:center;} .light p{color:var(--dim); font-size:14px; margin-top:6px;}
+
+  /* curriculum */
+  .mod{display:flex; gap:16px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:12px;}
+  .mod .num{flex:0 0 auto; width:36px; height:36px; border-radius:50%; background:rgba(0,200,83,.12); color:var(--green); font-weight:800; display:flex; align-items:center; justify-content:center;}
+  .mod h4{font-size:16px;} .mod p{color:var(--dim); font-size:14px; margin-top:3px;}
+
+  /* pricing */
+  .price-card{max-width:520px; margin:0 auto; background:linear-gradient(180deg, #10161f, #0b0f15); border:1px solid var(--green); border-radius:22px; padding:38px; text-align:center; box-shadow:0 20px 60px rgba(0,200,83,.16);}
+  .price-card .amt{font-size:64px; font-weight:800; letter-spacing:-.03em;}
+  .price-card .amt small{font-size:20px; color:var(--dim); font-weight:600;}
+  .price-card .once{color:var(--gold); font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:18px;}
+  .price-card ul{list-style:none; text-align:left; margin:22px 0; display:inline-block;}
+  .price-card li{padding:7px 0; color:var(--fg); font-size:15px;}
+  .price-card li::before{content:"✓"; color:var(--green); font-weight:800; margin-right:10px;}
+
+  details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px;}
+  details summary{cursor:pointer; font-weight:600; font-size:16px; list-style:none;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary::after{content:"+"; float:right; color:var(--green);}
+  details[open] summary::after{content:"-";}
+  details p{color:var(--dim); margin-top:10px; font-size:15px;}
+
+  .disc{background:#0a0e14; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:10px; padding:18px 22px; color:var(--dim); font-size:13px; line-height:1.7;}
+  footer{padding:50px 0 40px; border-top:1px solid var(--line); text-align:center; color:var(--dim); font-size:13px;}
+  footer .logo{justify-content:center; margin-bottom:14px; display:inline-block;}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+  <div class="logo"><span class="dot">●</span> THE GREEN LIGHT SPECIAL</div>
+  <div class="links">
+    <a href="#how">How it works</a>
+    <a href="#included">What's inside</a>
+    <a href="course.html">Free Course</a>
+    <a href="#pricing" class="btn">Get Access — $300</a>
+  </div>
+</nav></div></header>
+
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <span class="pill">● Indicator + Full Course</span>
+  <h1>Trade a <span class="g">system</span>,<br>not your emotions.</h1>
+  <p class="sub">The Green Light Special is a complete 3-confirmation futures trading system for TradingView — plus the course that teaches you to run it with discipline. Green light means go. No green light means wait.</p>
+  <div class="cta-row">
+    <a href="#pricing" class="btn">Get Instant Access — $300</a>
+    <a href="course.html" class="btn ghost">Free Course →</a>
+  </div>
+  <p class="micro">One-time payment · Lifetime access · TradingView indicators + video & PDF course</p>
+</div></div>
+
+<!-- PROBLEM / PROMISE -->
+<section><div class="wrap">
+  <p class="eyebrow">Why most traders lose</p>
+  <h2>You don't have a system. You have feelings.</h2>
+  <p class="lead">Chasing candles, revenge trading, no plan, no risk rules. The Green Light Special replaces all of that with one mechanical question: <b style="color:var(--fg)">are all three lights green?</b> If yes, you take it. If no, you do nothing. That's the whole game.</p>
+  <div class="grid g3">
+    <div class="card"><span class="ic">🚦</span><h3>3 Green Lights</h3><p>Trend, Momentum, and Setup must all agree before you ever click buy. No light = no trade.</p></div>
+    <div class="card"><span class="ic">🛡️</span><h3>Built-in Firewall</h3><p>Auto stand-down after your daily loss limit or trade cap. One bad day can't blow your account.</p></div>
+    <div class="card"><span class="ic">🎯</span><h3>Done-for-you Risk</h3><p>Entry, stop, target, and position size are calculated for you and sized to your dollar risk.</p></div>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section id="how"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>Two charts. One green light.</h2>
+  <p class="lead">The 15-minute tells you which way. The 1-minute tells you when. The indicator checks the bigger trend for you and only fires when everything lines up.</p>
+
+  <div class="fig"><svg viewBox="0 0 600 240" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="240" rx="10" fill="#0a0e14"/><rect x="330" y="120" width="150" height="30" fill="#00c853" fill-opacity="0.25" stroke="#00c853"/><text x="334" y="115" fill="#00c853" font-size="11" font-family="Helvetica">* LIMIT BUY box</text><line x1="58.0" y1="46" x2="58.0" y2="100" stroke="#ff1744" stroke-width="2"/><rect x="50" y="55" width="16" height="35" fill="#ff1744"/><line x1="118.0" y1="74" x2="118.0" y2="126" stroke="#ff1744" stroke-width="2"/><rect x="110" y="84" width="16" height="32" fill="#ff1744"/><line x1="178.0" y1="102" x2="178.0" y2="152" stroke="#ff1744" stroke-width="2"/><rect x="170" y="112" width="16" height="30" fill="#ff1744"/><line x1="238.0" y1="136" x2="238.0" y2="172" stroke="#ffc400" stroke-width="2"/><rect x="230" y="146" width="16" height="16" fill="#ffc400"/><line x1="298.0" y1="108" x2="298.0" y2="156" stroke="#00c853" stroke-width="2"/><rect x="290" y="116" width="16" height="32" fill="#00c853"/><line x1="358.0" y1="82" x2="358.0" y2="128" stroke="#00c853" stroke-width="2"/><rect x="350" y="90" width="16" height="30" fill="#00c853"/><line x1="418.0" y1="56" x2="418.0" y2="102" stroke="#00c853" stroke-width="2"/><rect x="410" y="64" width="16" height="30" fill="#00c853"/><line x1="478.0" y1="36" x2="478.0" y2="78" stroke="#00c853" stroke-width="2"/><rect x="470" y="44" width="16" height="26" fill="#00c853"/><line x1="538.0" y1="22" x2="538.0" y2="62" stroke="#00c853" stroke-width="2"/><rect x="530" y="28" width="16" height="26" fill="#00c853"/><text x="150" y="200" fill="#ffc400" font-size="12" font-family="Helvetica">Yellow Man (the flip)</text><line x1="238" y1="174" x2="238" y2="188" stroke="#ffc400"/><polygon points="418,118 410,132 426,132" fill="#00c853"/><text x="430" y="130" fill="#00c853" font-size="12" font-weight="bold" font-family="Helvetica">GO = enter</text></svg></div>
+  <p class="cap">The Yellow Man flips at the turn → candles confirm the color → price pulls back into a strong gap → the GO arrow marks your entry.</p>
+
+  <div class="fig"><svg viewBox="0 0 600 200" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="200" rx="10" fill="#0a0e14"/><rect width="600" height="50" fill="#ff1744" fill-opacity="0.10"/><rect y="150" width="600" height="50" fill="#00c853" fill-opacity="0.10"/><line x1="0" y1="50" x2="600" y2="50" stroke="#ff1744" stroke-opacity="0.5"/><line x1="0" y1="150" x2="600" y2="150" stroke="#00c853" stroke-opacity="0.5"/><polyline points="20,110 70,80 110,52 150,48 190,70 250,108 310,140 360,168 400,170 450,138 510,96 560,78 590,88" fill="none" stroke="#ffffff" stroke-width="2.5"/><circle cx="150" cy="48" r="5" fill="#ffc400"/><circle cx="190" cy="70" r="5" fill="#ffc400"/><circle cx="360" cy="168" r="5" fill="#ffc400"/><text x="200" y="38" fill="#ffc400" font-size="11" font-family="Helvetica">EXIT BELL - take profit</text></svg></div>
+  <p class="cap">The OSOB exit pane times your exits — it tells you when a move is exhausted so you take profit into strength instead of giving it back.</p>
+
+  <div class="lights">
+    <div class="light"><h4><span class="b"></span>① Trend</h4><p>Price + higher timeframe agree, and it's not chop.</p></div>
+    <div class="light"><h4><span class="b"></span>② Momentum</h4><p>Not overbought or oversold against you.</p></div>
+    <div class="light"><h4><span class="b"></span>③ Setup</h4><p>A real gap appeared and price tapped it.</p></div>
+  </div>
+</div></section>
+
+<!-- WHAT'S INCLUDED -->
+<section id="included"><div class="wrap">
+  <p class="eyebrow">What's inside</p>
+  <h2>Everything you need to run it.</h2>
+  <p class="lead">Not just an indicator — the full system, the education, and the cheat sheets, ready to load and trade.</p>
+  <div class="grid g2">
+    <div class="card"><span class="ic">📈</span><h3>The Green Light Special Indicator</h3><p>The full 3-confirmation system for TradingView — painted trend candles, the Yellow Man trigger, strong-FVG entries with limit prices, auto risk &amp; sizing, the firewall, and the GO panel.</p></div>
+    <div class="card"><span class="ic">📊</span><h3>The OSOB Exit Indicator</h3><p>A custom oscillator that times your exits and scale-outs — so you stop giving back winners.</p></div>
+    <div class="card"><span class="ic">🎓</span><h3>The Full Course</h3><p>Step-by-step training: how to read the lights, take a trade, manage it, and — most importantly — when NOT to trade. Built for total beginners.</p></div>
+    <div class="card"><span class="ic">📕</span><h3>Study Guide + Checklist</h3><p>A dummy-proof PDF playbook and a market-open checklist you keep next to your screen. Plus the exact "A1" settings.</p></div>
+  </div>
+</div></section>
+
+<!-- COURSE -->
+<section id="course"><div class="wrap">
+  <p class="eyebrow">The Course</p>
+  <h2>From zero to trading the system.</h2>
+  <p class="lead">No fluff. Every lesson gets you closer to executing one clean trade with discipline.</p>
+  <div style="max-width:760px; margin:0 auto;">
+    <div class="mod"><div class="num">1</div><div><h4>Setup &amp; Install</h4><p>Load both indicators on TradingView, apply the A1 settings, and set up your chart in minutes.</p></div></div>
+    <div class="mod"><div class="num">2</div><div><h4>The 3 Green Lights</h4><p>What each light means and why all three must agree before you ever take a trade.</p></div></div>
+    <div class="mod"><div class="num">3</div><div><h4>The Yellow Man &amp; the Entry</h4><p>How to read the trend flip, wait for the pullback, and take the GO arrow — never chase.</p></div></div>
+    <div class="mod"><div class="num">4</div><div><h4>Exits &amp; the OSOB</h4><p>How to ride winners and take profit into strength with the exit pane.</p></div></div>
+    <div class="mod"><div class="num">5</div><div><h4>Risk &amp; the Firewall</h4><p>Position sizing, daily limits, and the safety rules that keep you in the game.</p></div></div>
+    <div class="mod"><div class="num">6</div><div><h4>When NOT to Trade</h4><p>The most profitable lesson: spotting the days and setups to sit out completely.</p></div></div>
+  </div>
+</div></section>
+
+<!-- PRICING -->
+<section id="pricing"><div class="wrap">
+  <p class="eyebrow">Get access</p>
+  <h2>One system. One price.</h2>
+  <p class="lead">Lifetime access to the indicators, the course, and every update.</p>
+  <div class="price-card">
+    <div class="amt">$300<small> one-time</small></div>
+    <div class="once">Lifetime access · no subscription</div>
+    <ul>
+      <li>The Green Light Special indicator</li>
+      <li>The OSOB exit indicator</li>
+      <li>The full step-by-step course</li>
+      <li>Study guide PDF + market-open checklist</li>
+      <li>The exact A1 settings</li>
+      <li>Free updates for life</li>
+    </ul>
+    <div><a href="#" class="btn" style="width:100%;">Get Instant Access — $300</a></div>
+    <!-- TODO: connect this button to Stripe / Gumroad / Whop checkout -->
+    <p style="color:var(--dim); font-size:12.5px; margin-top:14px;">Secure checkout · Instant delivery</p>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section><div class="wrap" style="max-width:760px;">
+  <p class="eyebrow">FAQ</p>
+  <h2>Questions</h2>
+  <div style="margin-top:24px;">
+    <details><summary>Do I need anything besides TradingView?</summary><p>No — both indicators run on TradingView, including the free plan (you can run our two indicators on a single 1-minute chart). A paid plan helps if you want side-by-side charts or more history.</p></details>
+    <details><summary>Is this beginner-friendly?</summary><p>Yes. The course is built like you've never traded before — plain language, step by step, with a dummy-proof checklist.</p></details>
+    <details><summary>What markets does it work on?</summary><p>It's built for micro futures — MES, MNQ, and MGC (S&amp;P, Nasdaq, and Gold).</p></details>
+    <details><summary>Will this make me money?</summary><p>No tool can promise that, and anyone who says otherwise is lying. This gives you a clean, mechanical system, real risk rules, and the discipline to follow them. Results depend on you and the market. Trading carries risk — see the disclaimer below.</p></details>
+    <details><summary>Is it a subscription?</summary><p>No. One payment, lifetime access, free updates.</p></details>
+  </div>
+</div></section>
+
+<!-- DISCLAIMER -->
+<section><div class="wrap" style="max-width:860px;">
+  <div class="disc">
+    <b style="color:var(--fg);">Risk Disclaimer.</b> Trading futures and other leveraged products involves substantial risk of loss and is not suitable for everyone. The Green Light Special is an educational tool and a trading system — it is <b>not financial advice</b>, and it does <b>not guarantee profits or any particular result</b>. No representation is being made that any account will or is likely to achieve profits. Past performance is not indicative of future results. You are solely responsible for your own trading decisions and risk. Only trade with capital you can afford to lose. By purchasing, you agree this product is for educational purposes only.
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo"><span class="dot">●</span> THE GREEN LIGHT SPECIAL</div>
+  <p>"Green weeks, not green days." &nbsp;·&nbsp; © 2026 The Green Light Special. All rights reserved.</p>
+  <p style="margin-top:8px;">For educational purposes only. Not financial advice.</p>
+</div></footer>
+
+</body>
+</html>
