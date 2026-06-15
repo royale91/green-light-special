@@ -3,224 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Green Light Special — Free Course</title>
+<title>The Green Light Special — Free Trading Course</title>
 <style>
-  :root{
-    --bg:#0b0f17; --card:#141b27; --line:#222c3c; --fg:#f4f7fb; --dim:#9aa7b8;
-    --green:#22e06a; --gold:#ffc83d; --red:#ff5470; --blue:#3aa0ff; --purple:#b07cff; --cyan:#2fe2d6;
-  }
+  :root{ --bg:#0b0f17; --card:#141b27; --line:#222c3c; --fg:#f4f7fb; --dim:#9aa7b8;
+    --green:#22e06a; --gold:#ffc83d; --red:#ff5470; --blue:#3aa0ff; --purple:#b07cff; --cyan:#2fe2d6; }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{background:var(--bg); color:var(--fg); font-family:"Helvetica Neue",Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased;}
   a{color:var(--green); text-decoration:none;}
-  .wrap{max-width:920px; margin:0 auto; padding:0 20px;}
-
-  /* top banner */
+  .wrap{max-width:940px; margin:0 auto; padding:0 20px;}
   .topbar{background:linear-gradient(90deg,#22e06a,#2fe2d6,#3aa0ff); color:#04210f; text-align:center; padding:9px; font-weight:800; font-size:13px; letter-spacing:.04em;}
-  header{text-align:center; padding:42px 20px 18px;}
+  header{text-align:center; padding:44px 20px 14px;}
   header .logo{font-weight:800; letter-spacing:.16em; font-size:15px; color:var(--dim);}
-  header h1{font-size:46px; line-height:1.05; margin:14px 0 8px; background:linear-gradient(90deg,#22e06a,#ffc83d); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
-  header p{color:var(--dim); font-size:18px; max-width:560px; margin:0 auto;}
+  header h1{font-size:48px; line-height:1.05; margin:14px 0 8px; background:linear-gradient(90deg,#22e06a,#ffc83d); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  header p{color:var(--dim); font-size:18px; max-width:620px; margin:0 auto;}
   .lights3{display:flex; gap:14px; justify-content:center; margin:22px 0 6px;}
-  .lights3 span{width:30px; height:30px; border-radius:50%;}
-  .l-red{background:var(--red); box-shadow:0 0 18px var(--red);}
-  .l-gold{background:var(--gold); box-shadow:0 0 18px var(--gold);}
-  .l-grn{background:var(--green); box-shadow:0 0 18px var(--green);}
+  .lights3 span{width:28px; height:28px; border-radius:50%;}
+  .l-red{background:var(--red); box-shadow:0 0 18px var(--red);} .l-gold{background:var(--gold); box-shadow:0 0 18px var(--gold);} .l-grn{background:var(--green); box-shadow:0 0 18px var(--green);}
   .lights3 small{align-self:center; color:var(--dim); font-size:13px; margin-left:6px;}
-
-  /* module cards */
+  .toc{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin:24px 0;}
+  .toc b{display:block; margin-bottom:8px; color:#fff;} .toc a{display:inline-block; color:var(--dim); font-size:14px; margin:4px 14px 4px 0;} .toc a:hover{color:var(--green);}
+  .part{text-align:center; margin:46px 0 6px;}
+  .part .lbl{display:inline-block; background:var(--card); border:1px solid var(--line); border-radius:30px; padding:7px 18px; font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold);}
+  .part h2{font-size:30px; margin-top:14px;} .part p{color:var(--dim); max-width:560px; margin:8px auto 0;}
   .mod{background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; margin:20px 0; box-shadow:0 10px 30px rgba(0,0,0,.3);}
-  .mhead{padding:22px 26px; display:flex; align-items:center; gap:16px;}
-  .mhead .emoji{font-size:38px;}
-  .mhead .mnum{font-size:12px; letter-spacing:.18em; text-transform:uppercase; opacity:.85;}
-  .mhead h2{font-size:24px; color:#06121e;}
-  .mbody{padding:22px 26px 28px;}
-  .mbody p{color:#cdd6e2; margin-bottom:12px;}
-  .mbody h3{font-size:16px; margin:18px 0 6px; color:#fff;}
-  .mbody ul,.mbody ol{color:#cdd6e2; margin:0 0 12px 22px;} .mbody li{margin:6px 0;}
-  b{color:#fff;}
-
-  /* color themes */
-  .t-blue .mhead{background:linear-gradient(90deg,#3aa0ff,#6fc0ff);} .t-blue h2{color:#04223f;}
+  .mhead{padding:20px 26px; display:flex; align-items:center; gap:16px;}
+  .mhead .emoji{font-size:34px;} .mhead .mnum{font-size:12px; letter-spacing:.18em; text-transform:uppercase; opacity:.85;} .mhead h3{font-size:22px; color:#06121e;}
+  .mbody{padding:22px 26px 26px;} .mbody p{color:#cdd6e2; margin-bottom:12px;} .mbody h4{font-size:16px; margin:16px 0 6px; color:#fff;}
+  .mbody ul,.mbody ol{color:#cdd6e2; margin:0 0 12px 22px;} .mbody li{margin:6px 0;} b{color:#fff;}
+  .t-blue .mhead{background:linear-gradient(90deg,#3aa0ff,#6fc0ff);} .t-blue h3{color:#04223f;}
   .t-green .mhead{background:linear-gradient(90deg,#22e06a,#76f0a6);}
   .t-gold .mhead{background:linear-gradient(90deg,#ffc83d,#ffe08a);}
-  .t-purple .mhead{background:linear-gradient(90deg,#b07cff,#d4b6ff);} .t-purple h2{color:#250b4d;}
-  .t-red .mhead{background:linear-gradient(90deg,#ff5470,#ff9bab);} .t-red h2{color:#3f0410;}
-  .t-orange .mhead{background:linear-gradient(90deg,#ff8a3d,#ffc08a);} .t-orange h2{color:#3f1c04;}
-  .t-cyan .mhead{background:linear-gradient(90deg,#2fe2d6,#9ff3ec);} .t-cyan h2{color:#053f3a;}
-
-  /* callouts */
+  .t-purple .mhead{background:linear-gradient(90deg,#b07cff,#d4b6ff);} .t-purple h3{color:#250b4d;}
+  .t-red .mhead{background:linear-gradient(90deg,#ff5470,#ff9bab);} .t-red h3{color:#3f0410;}
+  .t-orange .mhead{background:linear-gradient(90deg,#ff8a3d,#ffc08a);} .t-orange h3{color:#3f1c04;}
+  .t-cyan .mhead{background:linear-gradient(90deg,#2fe2d6,#9ff3ec);} .t-cyan h3{color:#053f3a;}
   .box{border-radius:12px; padding:13px 17px; margin:14px 0; font-size:15px;}
   .do{background:rgba(34,224,106,.12); border-left:4px solid var(--green); color:#bdf5d2;}
   .dont{background:rgba(255,84,112,.12); border-left:4px solid var(--red); color:#ffc7d1;}
   .tip{background:rgba(58,160,255,.12); border-left:4px solid var(--blue); color:#bfe0ff;}
-  .remember{background:rgba(255,200,61,.12); border-left:4px solid var(--gold); color:#ffe9b0;}
-  .box b{color:#fff;}
-
+  .remember{background:rgba(255,200,61,.12); border-left:4px solid var(--gold); color:#ffe9b0;} .box b{color:#fff;}
+  .gls{background:linear-gradient(90deg, rgba(34,224,106,.16), rgba(255,200,61,.12)); border:1px solid #2f5f43; border-radius:14px; padding:15px 18px; margin:16px 0; font-size:15px; color:#dff7e6;} .gls b{color:var(--green);}
   .steps{counter-reset:s; list-style:none; margin:8px 0 0 0 !important;}
   .steps li{counter-increment:s; position:relative; padding:8px 0 8px 44px; color:#cdd6e2;}
   .steps li::before{content:counter(s); position:absolute; left:0; top:6px; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.1); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px;}
-
   .fig{background:#0a0e16; border:1px solid var(--line); border-radius:14px; padding:14px; margin:16px 0;}
   .cap{color:var(--dim); font-size:13px; text-align:center; margin-top:8px;}
   table{width:100%; border-collapse:collapse; margin:12px 0;}
-  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; font-size:14.5px; vertical-align:top; color:#cdd6e2;}
-  th{background:#0e1622; color:#fff;}
-
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; font-size:14px; vertical-align:top; color:#cdd6e2;} th{background:#0e1622; color:#fff;}
   .one-liner{background:linear-gradient(90deg,#141b27,#1a2333); border:1px solid var(--line); border-radius:16px; padding:20px; text-align:center; font-size:17px; margin:26px 0; line-height:2;}
+  .sell{background:linear-gradient(135deg,#10331f,#1a2333); border:2px solid var(--green); border-radius:22px; padding:34px; text-align:center; margin:34px 0; box-shadow:0 18px 50px rgba(34,224,106,.18);}
+  .sell h2{font-size:30px; margin-bottom:10px;} .sell p{color:#cdd6e2; max-width:640px; margin:0 auto 18px;}
+  .cta{display:inline-block; background:linear-gradient(90deg,#22e06a,#2fe2d6); color:#04210f; font-weight:800; padding:15px 32px; border-radius:12px; margin:8px; font-size:17px;}
+  .cta.gold{background:linear-gradient(90deg,#ffc83d,#ff8a3d); color:#3f1c04;}
   footer{text-align:center; padding:40px 20px; color:var(--dim); font-size:12.5px; border-top:1px solid var(--line); margin-top:30px;}
-  .cta{display:inline-block; background:linear-gradient(90deg,#22e06a,#2fe2d6); color:#04210f; font-weight:800; padding:14px 28px; border-radius:12px; margin:8px; font-size:16px;}
 </style>
 </head>
 <body>
 
-<div class="topbar">🎉 FREE COURSE · LEARN THE WHOLE SYSTEM IN ONE SITTING</div>
+<div class="topbar">🎉 100% FREE COURSE · ZERO EXPERIENCE NEEDED · GO FROM BEGINNER TO TRADING THE SYSTEM</div>
 
 <header>
   <div class="logo">● THE GREEN LIGHT SPECIAL</div>
-  <h1>How to Trade It</h1>
-  <p>The whole system, explained like you've never traded before. Bright, simple, step by step.</p>
+  <h1>Learn to Trade</h1>
+  <p>Brand new? Perfect. This free course teaches you everything from scratch — what to trade, when to trade, how to read a chart — then hands you the system that does the hard part for you.</p>
   <div class="lights3"><span class="l-red"></span><span class="l-gold"></span><span class="l-grn"></span><small>Red = stop · Gold = get ready · Green = GO</small></div>
 </header>
 
 <div class="wrap">
 
-  <!-- BIG IDEA -->
-  <div class="mod t-green">
-    <div class="mhead"><span class="emoji">🚦</span><div><div class="mnum">Start here</div><h2>The Big Idea</h2></div></div>
-    <div class="mbody">
-      <p>This whole thing works like a <b>traffic light</b> for your money:</p>
-      <div class="box do">🟢 <b>Green light</b> = everything lines up → you GO (take the trade)</div>
-      <div class="box remember">🟡 <b>Yellow</b> = the trend just turned → get ready, but don't jump yet</div>
-      <div class="box dont">🔴 <b>No green light</b> = you do NOTHING. Waiting is the job.</div>
-      <p>The indicator watches the chart for you and only says GO when it's truly a go. That's the entire game.</p>
-    </div>
-  </div>
+<div class="toc"><b>📚 What you'll learn (free)</b>
+  <a href="#l1">1. Forex vs Futures</a><a href="#l2">2. Candlesticks</a><a href="#l3">3. Trends</a><a href="#l4">4. Support &amp; Resistance</a><a href="#l5">5. Pullbacks</a><a href="#l6">6. Fair Value Gaps</a><a href="#l7">7. Overbought/Oversold</a><a href="#l8">8. Best Pairs &amp; Times</a><a href="#l9">9. Risk &amp; Reward</a><a href="#sys">10. The System</a>
+</div>
 
-  <!-- MODULE 1 -->
-  <div class="mod t-blue" id="m1">
-    <div class="mhead"><span class="emoji">⚙️</span><div><div class="mnum">Module 1</div><h2>Set It Up (one time)</h2></div></div>
-    <div class="mbody">
-      <ol class="steps">
-        <li>Open TradingView → pull up <b>MES1!</b> (Micro S&amp;P).</li>
-        <li>Bottom of the screen → <b>Pine Editor</b> → paste the <b>Green Light Special</b> → Save → Add to chart.</li>
-        <li>Do it again for the <b>OSOB</b> (the little box that sits below).</li>
-        <li>Set the chart to <b>1-minute</b>.</li>
-      </ol>
-      <div class="tip">💡 <b>A1 settings:</b> Yellow Man <b>10 / 26 / 0.35</b> · Premium-Discount <b>ON</b> · Firewall <b>−$300 / 2 losses / 3 trades</b>. Then right-click → "Save as default" so you never type it again.</div>
-    </div>
-  </div>
+<div class="part"><span class="lbl">Part 1</span><h2>Trading Basics</h2><p>Nine quick lessons. By the end you'll read a chart like a trader and understand exactly what the indicator does for you.</p></div>
 
-  <!-- MODULE 2 -->
-  <div class="mod t-green" id="m2">
-    <div class="mhead"><span class="emoji">🟢</span><div><div class="mnum">Module 2</div><h2>The 3 Green Lights</h2></div></div>
-    <div class="mbody">
-      <p>A little panel shows three lights. <b>All three green = GO. Any light off = WAIT.</b></p>
-      <table>
-        <tr><th>Light</th><th>It's asking…</th><th>Green when…</th></tr>
-        <tr><td>① <b>Trend</b></td><td>which way?</td><td>price + bigger trend agree, not chop</td></tr>
-        <tr><td>② <b>Momentum</b></td><td>any gas left?</td><td>not overbought/oversold against you</td></tr>
-        <tr><td>③ <b>Setup</b></td><td>a spot to enter?</td><td>a gap appeared and price tapped it</td></tr>
-      </table>
-      <div class="do">✅ <b>GO</b> = all 3 green → this is the only time you act.</div>
-      <div class="dont">🚫 <b>CHOP / STAND DOWN</b> = no direction, or the firewall locked you → do nothing.</div>
-    </div>
+<!-- L1 FOREX VS FUTURES -->
+<div class="mod t-blue" id="l1">
+  <div class="mhead"><span class="emoji">🌍</span><div><div class="mnum">Lesson 1</div><h3>Forex vs Futures — What Should You Trade?</h3></div></div>
+  <div class="mbody">
+    <p>There are two great markets for a beginner with a small account. Both go up <b>and</b> down, so you can make money either direction.</p>
+    <table>
+      <tr><th></th><th>💱 Forex</th><th>📊 Futures</th></tr>
+      <tr><td><b>What it is</b></td><td>Trading currencies (e.g. EUR vs USD)</td><td>Contracts on indexes &amp; commodities (S&amp;P, Nasdaq, Gold)</td></tr>
+      <tr><td><b>Hours</b></td><td>24 hours, 5 days a week</td><td>Nearly 24h, best during US session</td></tr>
+      <tr><td><b>Start small?</b></td><td>Yes — micro lots, low cost</td><td>Yes — <b>micro</b> contracts (MES, MNQ, MGC)</td></tr>
+      <tr><td><b>Best for</b></td><td>Flexible hours, currency moves</td><td>Clean trends, US morning day-trading</td></tr>
+    </table>
+    <h4>The best ones to start with</h4>
+    <ul>
+      <li><b>Futures (our favorite for day trading):</b> <b>MES</b> (Micro S&amp;P 500), <b>MNQ</b> (Micro Nasdaq), <b>MGC</b> (Micro Gold). Small, liquid, trend cleanly.</li>
+      <li><b>Forex majors:</b> <b>EUR/USD</b> and <b>GBP/USD</b> (tightest, cleanest). <b>USD/JPY</b>, <b>AUD/USD</b> for variety. <b>GBP/JPY</b> moves fast (for the bold).</li>
+    </ul>
+    <div class="tip">💡 <b>New?</b> Start with <b>one</b> instrument — MES or EUR/USD — and learn it inside out before adding more.</div>
+    <div class="gls">💡 <b>The Green Light Special</b> runs on both — futures (MES/MNQ/MGC) and forex pairs. Same system, same green light, any market.</div>
   </div>
+</div>
 
-  <!-- MODULE 3 -->
-  <div class="mod t-gold" id="m3">
-    <div class="mhead"><span class="emoji">🟡</span><div><div class="mnum">Module 3</div><h2>The Yellow Man &amp; How to Buy</h2></div></div>
-    <div class="mbody">
-      <p>The <b>gold candle</b> ("Yellow Man") prints when the trend flips. It's a <b>heads-up</b>, not a buy button.</p>
-      <div class="fig"><svg viewBox="0 0 600 240" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="240" rx="10" fill="#0a0e16"/><rect x="330" y="120" width="150" height="30" fill="#22e06a" fill-opacity="0.25" stroke="#22e06a"/><text x="334" y="115" fill="#22e06a" font-size="11" font-family="Helvetica">* LIMIT BUY box</text><line x1="58.0" y1="46" x2="58.0" y2="100" stroke="#ff5470" stroke-width="2"/><rect x="50" y="55" width="16" height="35" fill="#ff5470"/><line x1="118.0" y1="74" x2="118.0" y2="126" stroke="#ff5470" stroke-width="2"/><rect x="110" y="84" width="16" height="32" fill="#ff5470"/><line x1="178.0" y1="102" x2="178.0" y2="152" stroke="#ff5470" stroke-width="2"/><rect x="170" y="112" width="16" height="30" fill="#ff5470"/><line x1="238.0" y1="136" x2="238.0" y2="172" stroke="#ffc83d" stroke-width="2"/><rect x="230" y="146" width="16" height="16" fill="#ffc83d"/><line x1="298.0" y1="108" x2="298.0" y2="156" stroke="#22e06a" stroke-width="2"/><rect x="290" y="116" width="16" height="32" fill="#22e06a"/><line x1="358.0" y1="82" x2="358.0" y2="128" stroke="#22e06a" stroke-width="2"/><rect x="350" y="90" width="16" height="30" fill="#22e06a"/><line x1="418.0" y1="56" x2="418.0" y2="102" stroke="#22e06a" stroke-width="2"/><rect x="410" y="64" width="16" height="30" fill="#22e06a"/><line x1="478.0" y1="36" x2="478.0" y2="78" stroke="#22e06a" stroke-width="2"/><rect x="470" y="44" width="16" height="26" fill="#22e06a"/><line x1="538.0" y1="22" x2="538.0" y2="62" stroke="#22e06a" stroke-width="2"/><rect x="530" y="28" width="16" height="26" fill="#22e06a"/><text x="150" y="200" fill="#ffc83d" font-size="12" font-family="Helvetica">Yellow Man (the flip)</text><line x1="238" y1="174" x2="238" y2="188" stroke="#ffc83d"/><polygon points="418,118 410,132 426,132" fill="#22e06a"/><text x="430" y="130" fill="#22e06a" font-size="12" font-weight="bold" font-family="Helvetica">GO = enter</text></svg></div>
-      <p class="cap">Yellow Man flips → candles turn color → price pulls back into a ⭐ gap box → the 🟢 GO arrow = your entry.</p>
-      <ol class="steps">
-        <li>🟡 Gold candle → trend turned. <b>Get ready.</b></li>
-        <li>🟢 Candles turn green → we're buying (red = we're selling).</li>
-        <li>📦 Price pulls back into a <b>bright ⭐ box</b> → wait for it.</li>
-        <li>🟢 <b>GO arrow prints</b> → take it. Stop + size are done for you.</li>
-      </ol>
-      <div class="dont">🚫 <b>Never buy the gold candle itself</b> — that's chasing the top. Wait for the pullback + GO arrow. Always.</div>
-    </div>
+<!-- L2 candlesticks -->
+<div class="mod t-green" id="l2">
+  <div class="mhead"><span class="emoji">🕯️</span><div><div class="mnum">Lesson 2</div><h3>How to Read a Candlestick</h3></div></div>
+  <div class="mbody">
+    <p>Every candle shows the price for one slice of time — where it <b>opened</b>, <b>closed</b>, and its <b>high</b> &amp; <b>low</b>.</p>
+    <div class="fig"><svg viewBox="0 0 600 224" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="224" rx="10" fill="#0a0e16"/><line x1="181.0" y1="46" x2="181.0" y2="186" stroke="#22e06a" stroke-width="2"/><rect x="168" y="80" width="26" height="70" fill="#22e06a"/><line x1="421.0" y1="46" x2="421.0" y2="186" stroke="#ff5470" stroke-width="2"/><rect x="408" y="80" width="26" height="70" fill="#ff5470"/><line x1="110" y1="48" x2="166" y2="48" stroke="#9aa7b8" stroke-width="1"/><text x="60" y="52" fill="#9aa7b8" font-size="11" font-family="Helvetica">High</text><line x1="110" y1="82" x2="166" y2="82" stroke="#9aa7b8" stroke-width="1"/><text x="55" y="86" fill="#9aa7b8" font-size="11" font-family="Helvetica">Close</text><line x1="110" y1="150" x2="166" y2="150" stroke="#9aa7b8" stroke-width="1"/><text x="55" y="154" fill="#9aa7b8" font-size="11" font-family="Helvetica">Open</text><line x1="110" y1="184" x2="166" y2="184" stroke="#9aa7b8" stroke-width="1"/><text x="62" y="188" fill="#9aa7b8" font-size="11" font-family="Helvetica">Low</text><text x="470" y="86" fill="#9aa7b8" font-size="11" font-family="Helvetica">Open</text><line x1="436" y1="82" x2="460" y2="82" stroke="#9aa7b8" stroke-width="1"/><text x="470" y="154" fill="#9aa7b8" font-size="11" font-family="Helvetica">Close</text><line x1="436" y1="150" x2="460" y2="150" stroke="#9aa7b8" stroke-width="1"/><text x="150" y="210" fill="#22e06a" font-size="12" font-family="Helvetica" font-weight="bold">GREEN = closed UP</text><text x="385" y="210" fill="#ff5470" font-size="12" font-family="Helvetica" font-weight="bold">RED = closed DOWN</text></svg></div>
+    <p class="cap">Body = open to close. Thin wicks = the high and low. Green closed UP, red closed DOWN.</p>
+    <ul><li>🟢 <b>Green</b> = buyers won (closed higher)</li><li>🔴 <b>Red</b> = sellers won (closed lower)</li><li>Long body = strong move · long wick = price got rejected there</li></ul>
+    <div class="gls">💡 <b>The Green Light Special</b> paints every candle for you — green when you should buy, red when you should sell. You never have to guess who's winning.</div>
   </div>
+</div>
 
-  <!-- MODULE 4 -->
-  <div class="mod t-purple" id="m4">
-    <div class="mhead"><span class="emoji">💰</span><div><div class="mnum">Module 4</div><h2>How to Get Out (keep the money)</h2></div></div>
-    <div class="mbody">
-      <div class="fig"><svg viewBox="0 0 600 200" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="200" rx="10" fill="#0a0e16"/><rect width="600" height="50" fill="#ff5470" fill-opacity="0.10"/><rect y="150" width="600" height="50" fill="#22e06a" fill-opacity="0.10"/><line x1="0" y1="50" x2="600" y2="50" stroke="#ff5470" stroke-opacity="0.5"/><line x1="0" y1="150" x2="600" y2="150" stroke="#22e06a" stroke-opacity="0.5"/><polyline points="20,110 70,80 110,52 150,48 190,70 250,108 310,140 360,168 400,170 450,138 510,96 560,78 590,88" fill="none" stroke="#ffffff" stroke-width="2.5"/><circle cx="150" cy="48" r="5" fill="#ffc83d"/><circle cx="190" cy="70" r="5" fill="#ffc83d"/><circle cx="360" cy="168" r="5" fill="#ffc83d"/><text x="200" y="38" fill="#ffc83d" font-size="11" font-family="Helvetica">EXIT BELL - take profit</text></svg></div>
-      <p class="cap">The bottom box (OSOB): red top = your buy is tired · green bottom = your short is tired · gold dots = take your money.</p>
-      <p>Two ways to exit:</p>
-      <ul>
-        <li><b>Ride it</b> until the opposite gold candle flips, or your trailing stop hits.</li>
-        <li><b>Take profit</b> when the bottom box hits the <b>top + gold dots</b> light up.</li>
-      </ul>
-      <div class="remember">⭐ The bottom box is for <b>EXITS only</b>. In a strong trend it'll say "overbought" while price keeps running — that's NOT a sell signal. Range days → trust it. Trend days → ride past it.</div>
-    </div>
+<!-- L3 trends -->
+<div class="mod t-cyan" id="l3">
+  <div class="mhead"><span class="emoji">📈</span><div><div class="mnum">Lesson 3</div><h3>Trends — Trade With the Flow</h3></div></div>
+  <div class="mbody">
+    <p>Price moves three ways. Always trade <b>with</b> the trend — never against it.</p>
+    <div class="fig"><svg viewBox="0 0 600 200" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="200" rx="10" fill="#0a0e16"/><text x="70" y="180" fill="#22e06a" font-size="12" font-family="Helvetica" font-weight="bold">UPTREND</text><text x="255" y="180" fill="#ff5470" font-size="12" font-family="Helvetica" font-weight="bold">DOWNTREND</text><text x="440" y="180" fill="#9aa7b8" font-size="12" font-family="Helvetica" font-weight="bold">SIDEWAYS</text><polyline points="20,150 50,120 80,135 110,95 140,110 175,60" fill="none" stroke="#22e06a" stroke-width="3"/><polyline points="215,55 245,90 275,75 305,115 335,100 370,150" fill="none" stroke="#ff5470" stroke-width="3"/><polyline points="410,100 440,70 470,120 500,75 530,118 565,80" fill="none" stroke="#9aa7b8" stroke-width="3"/></svg></div>
+    <p class="cap">Uptrend = higher highs &amp; lows (buy). Downtrend = lower highs &amp; lows (sell). Sideways = chop (don't trade).</p>
+    <div class="dont">🚫 Beginners lose by fighting the trend or trading chop. If there's no clear trend, there's no trade.</div>
+    <div class="gls">💡 <b>The Green Light Special</b> reads the trend on two timeframes and only goes green when it's safe to trade that direction.</div>
   </div>
+</div>
 
-  <!-- MODULE 5 -->
-  <div class="mod t-red" id="m5">
-    <div class="mhead"><span class="emoji">🛡️</span><div><div class="mnum">Module 5</div><h2>Stay Safe (the Firewall)</h2></div></div>
-    <div class="mbody">
-      <p>This is what keeps you in the game. The system handles your risk automatically.</p>
-      <ul>
-        <li>💵 Trade <b>2 micro contracts.</b> Small. Always.</li>
-        <li>🎯 Your <b>stop, target &amp; size are done for you</b> — no math.</li>
-      </ul>
-      <div class="dont">🛑 Down <b>−$300</b>, or <b>2 losses</b>, or <b>3 trades</b> in a day → the system says <b>STAND DOWN.</b> You're DONE. Close the laptop. Never override it.</div>
-      <div class="do">✅ The real secret: your edge isn't the signal — it's the <b>risk rules + discipline.</b> The tool just makes the discipline automatic.</div>
-    </div>
+<!-- L4 S/R -->
+<div class="mod t-purple" id="l4">
+  <div class="mhead"><span class="emoji">🧱</span><div><div class="mnum">Lesson 4</div><h3>Support &amp; Resistance</h3></div></div>
+  <div class="mbody">
+    <p>Price bounces off certain levels — a floor and a ceiling.</p>
+    <div class="fig"><svg viewBox="0 0 600 200" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="200" rx="10" fill="#0a0e16"/><line x1="20" y1="55" x2="580" y2="55" stroke="#ff5470" stroke-width="2" stroke-dasharray="4 3"/><text x="24" y="48" fill="#ff5470" font-size="12" font-family="Helvetica" font-weight="bold">RESISTANCE (ceiling)</text><line x1="20" y1="150" x2="580" y2="150" stroke="#22e06a" stroke-width="2" stroke-dasharray="4 3"/><text x="24" y="170" fill="#22e06a" font-size="12" font-family="Helvetica" font-weight="bold">SUPPORT (floor)</text><polyline points="20,150 90,60 160,150 230,58 300,150 370,60 440,150 510,58 575,120" fill="none" stroke="#ffffff" stroke-width="2.5"/></svg></div>
+    <p class="cap">Support = a floor price bounces up from. Resistance = a ceiling it gets rejected at.</p>
+    <div class="gls">💡 <b>The Green Light Special</b> auto-draws the key 15-minute high &amp; low — your floor and ceiling — without you drawing a thing.</div>
   </div>
+</div>
 
-  <!-- MODULE 6 -->
-  <div class="mod t-orange" id="m6">
-    <div class="mhead"><span class="emoji">⛔</span><div><div class="mnum">Module 6</div><h2>When NOT to Trade</h2></div></div>
-    <div class="mbody">
-      <p>The most profitable lesson. The money you <b>don't lose</b> is what makes you green.</p>
-      <div class="box dont">🚫 No GO arrow · 🚫 "no clear trend" / CHOP · 🚫 buying on red candles · 🚫 chasing a move that ran · 🚫 fading the bottom box in a trend · 🚫 outside your hours · 🚫 revenge / FOMO after you "missed it"</div>
-      <div class="remember">⭐ A missed trade costs <b>$0</b>. A forced trade costs <b>real money</b>. There's always another setup tomorrow.</div>
-    </div>
+<!-- L5 pullbacks -->
+<div class="mod t-gold" id="l5">
+  <div class="mhead"><span class="emoji">↩️</span><div><div class="mnum">Lesson 5</div><h3>Pullbacks — Buy the Dip, Don't Chase</h3></div></div>
+  <div class="mbody">
+    <p>Price never goes straight up. In an uptrend it <b>steps up, pulls back a little, steps up again.</b> That little dip against the trend is a <b>pullback</b> — and it's where the smart money gets in.</p>
+    <div class="fig"><svg viewBox="0 0 600 200" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="200" rx="10" fill="#0a0e16"/><polyline points="20,175 80,120 110,140 170,90 200,108 260,58 290,74 350,30" fill="none" stroke="#22e06a" stroke-width="3"/><polygon points="110,162 103,176 117,176" fill="#22e06a"/><polygon points="200,130 193,144 207,144" fill="#22e06a"/><polygon points="290,96 283,110 297,110" fill="#22e06a"/><text x="300" y="150" fill="#22e06a" font-size="13" font-family="Helvetica" font-weight="bold">BUY the dips (pullbacks)</text><text x="365" y="34" fill="#ff5470" font-size="16" font-weight="bold" font-family="Helvetica">X</text><text x="385" y="36" fill="#ff5470" font-size="11" font-family="Helvetica">don't chase the top</text></svg></div>
+    <p class="cap">In an uptrend, you BUY the pullbacks (the dips) — not the tops. Better price, tighter stop, no chasing.</p>
+    <ul><li>✅ Buying a pullback = a better entry and a smaller risk</li><li>❌ Buying the top after a big run = chasing = the #1 beginner mistake</li></ul>
+    <div class="gls">💡 <b>The Green Light Special</b> waits for the pullback <b>for</b> you and fires the GO arrow exactly when price dips into the entry zone — so you're never chasing.</div>
   </div>
+</div>
 
-  <!-- MODULE 7 -->
-  <div class="mod t-cyan" id="m7">
-    <div class="mhead"><span class="emoji">📅</span><div><div class="mnum">Module 7</div><h2>Your Daily Plan</h2></div></div>
-    <div class="mbody">
-      <table>
-        <tr><th>When</th><th>What you do</th></tr>
-        <tr><td><b>Before</b></td><td>Check the 15-min: buy day, sell day, or no-trade day. Any news?</td></tr>
-        <tr><td><b>During</b></td><td>Watch the 1-min. Wait for a GO + 3 green lights. Take it. Manage with the bottom box.</td></tr>
-        <tr><td><b>After</b></td><td>One question: "Did I follow the rules?" That's your real scorecard.</td></tr>
-      </table>
-      <div class="tip">🎯 Goal: green <b>weeks</b>, not green every day. Zero trades on a junk day is a WIN.</div>
-    </div>
+<!-- L6 FVG -->
+<div class="mod t-green" id="l6">
+  <div class="mhead"><span class="emoji">📦</span><div><div class="mnum">Lesson 6</div><h3>Fair Value Gaps (FVG)</h3></div></div>
+  <div class="mbody">
+    <p>When price moves so fast it leaves a "gap" — a skipped-over zone — that's a <b>Fair Value Gap</b>. Price often comes <b>back</b> to fill it before continuing, giving you a clean, low-risk entry. (It's the best kind of pullback.)</p>
+    <div class="fig"><svg viewBox="0 0 600 220" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="220" rx="10" fill="#0a0e16"/><line x1="163.0" y1="108" x2="163.0" y2="165" stroke="#22e06a" stroke-width="2"/><rect x="150" y="120" width="26" height="30" fill="#22e06a"/><line x1="300.0" y1="52" x2="300.0" y2="160" stroke="#22e06a" stroke-width="2"/><rect x="285" y="60" width="30" height="90" fill="#22e06a"/><line x1="433.0" y1="30" x2="433.0" y2="105" stroke="#22e06a" stroke-width="2"/><rect x="420" y="40" width="26" height="55" fill="#22e06a"/><rect x="120" y="95" width="360" height="20" fill="#ffc83d" fill-opacity="0.28" stroke="#ffc83d" stroke-dasharray="4 3"/><text x="150" y="200" fill="#ffc83d" font-size="12" font-family="Helvetica" font-weight="bold">THE GAP (FVG) - price often comes back to fill it</text><path d="M470,55 q40,40 -10,55" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="455,105 462,118 470,107" fill="#ffffff"/></svg></div>
+    <p class="cap">A fast push leaves a gap between candle 1 and candle 3. Price returns to "fill" it — that's your entry zone.</p>
+    <div class="remember">⭐ You wait for price to pull back <b>into the gap</b> instead of chasing. Buying the gap = buying the dip with the trend.</div>
+    <div class="gls">💡 <b>The Green Light Special</b> finds the best gaps automatically, boxes them, writes the exact <b>LIMIT order price</b>, and fires GO when price taps it.</div>
   </div>
+</div>
 
-  <!-- ONE LINER -->
-  <div class="one-liner">
-    🟡 turn → 🟢 color → 📦 box → 🟢 <b style="color:var(--green)">GO = buy</b> → 🏇 ride → 💰 gold dots = take profit
+<!-- L7 OB/OS -->
+<div class="mod t-purple" id="l7">
+  <div class="mhead"><span class="emoji">🌊</span><div><div class="mnum">Lesson 7</div><h3>Overbought &amp; Oversold (timing exits)</h3></div></div>
+  <div class="mbody">
+    <p>When price runs too far too fast it gets <b>overbought</b> (likely to pull back) or <b>oversold</b> (likely to bounce). Use this to time <b>exits</b> — take profit before it snaps back.</p>
+    <div class="fig"><svg viewBox="0 0 600 200" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="200" rx="10" fill="#0a0e16"/><rect width="600" height="50" fill="#ff5470" fill-opacity="0.13"/><rect y="150" width="600" height="50" fill="#22e06a" fill-opacity="0.13"/><line x1="0" y1="50" x2="600" y2="50" stroke="#ff5470" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="150" x2="600" y2="150" stroke="#22e06a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="100" x2="600" y2="100" stroke="#9aa7b8" stroke-width="1" stroke-dasharray="4 3"/><polyline points="20,100 80,40 140,45 200,110 260,160 320,150 380,95 440,42 500,48 560,110" fill="none" stroke="#ffffff" stroke-width="2.5"/><text x="8" y="30" fill="#ff5470" font-size="11" font-family="Helvetica" font-weight="bold">OVERBOUGHT - take profit</text><text x="8" y="185" fill="#22e06a" font-size="11" font-family="Helvetica" font-weight="bold">OVERSOLD - bounce likely</text></svg></div>
+    <p class="cap">Top = overbought (take profit on longs). Bottom = oversold (cover shorts).</p>
+    <div class="dont">🚫 In a strong trend, price can stay overbought a long time. Use this to EXIT — never to bet against a strong trend.</div>
+    <div class="gls">💡 <b>The Green Light Special's OSOB pane</b> rings a gold "exit bell" when a move is exhausted — so you take profit into strength.</div>
   </div>
+</div>
 
-  <!-- TRUTH -->
-  <div class="mod t-green" id="truth">
-    <div class="mhead"><span class="emoji">🧠</span><div><div class="mnum">Read twice</div><h2>The Honest Truth</h2></div></div>
-    <div class="mbody">
-      <p>No tool wins every trade — and anyone promising you "8 out of 10" or guaranteed profits is <b>lying.</b></p>
-      <p>You make money the boring way: <b>only clean setups, tiny losses, ride winners, never break the safety rules.</b> This system makes that automatic — but you still have to take only the greens and walk away when it says stop.</p>
-      <div class="do">🟢 The Yellow Man calls it. The Green Light says go. Now go trade the <b>system</b> — not your emotions.</div>
-    </div>
+<!-- L8 BEST PAIRS & TIMES -->
+<div class="mod t-orange" id="l8">
+  <div class="mhead"><span class="emoji">⏰</span><div><div class="mnum">Lesson 8</div><h3>Best Pairs &amp; Best Times to Trade</h3></div></div>
+  <div class="mbody">
+    <p>Timing is everything. Markets are quiet and choppy most of the day, then come alive during <b>session windows.</b> Trade when the big players are active — skip the dead zones.</p>
+    <div class="fig"><svg viewBox="0 0 600 150" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="150" rx="10" fill="#0a0e16"/><text x="20" y="28" fill="#ffffff" font-size="12" font-family="Helvetica" font-weight="bold">THE TRADING DAY (New York time)</text><rect x="20" y="50" width="150" height="30" rx="5" fill="#3aa0ff" fill-opacity="0.45"/><text x="30" y="70" fill="#ffffff" font-size="11" font-family="Helvetica">ASIA 7PM-12AM</text><rect x="190" y="50" width="170" height="30" rx="5" fill="#b07cff" fill-opacity="0.45"/><text x="200" y="70" fill="#ffffff" font-size="11" font-family="Helvetica">LONDON 3-8AM</text><rect x="340" y="50" width="200" height="30" rx="5" fill="#22e06a" fill-opacity="0.40"/><text x="360" y="70" fill="#ffffff" font-size="11" font-family="Helvetica">NEW YORK 8AM-12PM</text><rect x="360" y="92" width="120" height="26" rx="5" fill="#ffc83d"/><text x="372" y="109" fill="#3f1c04" font-size="11" font-family="Helvetica" font-weight="bold">9:30-11:30 BEST</text><text x="360" y="135" fill="#ffc83d" font-size="11" font-family="Helvetica">^ the index-futures money window</text></svg></div>
+    <p class="cap">The three sessions (in New York time). The London + New York overlap is the most active, cleanest window.</p>
+    <h4>When to trade what (ET = New York time)</h4>
+    <table>
+      <tr><th>Market</th><th>Best window (ET)</th></tr>
+      <tr><td><b>Index futures</b> (MES, MNQ)</td><td><b>9:30–11:30 AM</b> — the US open. The money window.</td></tr>
+      <tr><td><b>Gold</b> (MGC / XAUUSD)</td><td>London (3–6 AM) + US morning (8:20–11:30 AM)</td></tr>
+      <tr><td><b>EUR/USD, GBP/USD</b></td><td>London + overlap: <b>3 AM–12 PM</b>, best 8 AM–11 AM</td></tr>
+      <tr><td><b>USD/JPY, AUD/USD</b></td><td>Asia session: <b>7 PM–midnight</b></td></tr>
+    </table>
+    <h4>Day trading vs Swing trading</h4>
+    <table>
+      <tr><th></th><th>⚡ Day Trading</th><th>🌙 Swing Trading</th></tr>
+      <tr><td>Hold time</td><td>Minutes to hours (out by close)</td><td>Days to weeks</td></tr>
+      <tr><td>Charts</td><td>1-min &amp; 15-min</td><td>1-hour, 4-hour, daily</td></tr>
+      <tr><td>Best for</td><td>Active, screen time, fast results</td><td>Busy people, bigger moves, less screen time</td></tr>
+    </table>
+    <div class="gls">💡 <b>The Green Light Special</b> has session windows built in — it knows your best hours and stands down during the dead zones. Works for day trades (1-min) <b>and</b> swings (15-min &amp; up).</div>
   </div>
+</div>
 
-  <div style="text-align:center; margin:30px 0;">
-    <a href="index.html" class="cta">← Back to the site</a>
-    <a href="index.html#pricing" class="cta" style="background:linear-gradient(90deg,#ffc83d,#ff8a3d); color:#3f1c04;">Get the Indicators →</a>
+<!-- L9 risk -->
+<div class="mod t-red" id="l9">
+  <div class="mhead"><span class="emoji">🛡️</span><div><div class="mnum">Lesson 9</div><h3>Risk &amp; Reward (the real edge)</h3></div></div>
+  <div class="mbody">
+    <p>The secret nobody tells beginners: <b>you don't have to be right most of the time.</b> You need your winners bigger than your losers. Risk a little to make a lot.</p>
+    <div class="fig"><svg viewBox="0 0 600 212" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="212" rx="10" fill="#0a0e16"/><line x1="40" y1="110" x2="560" y2="110" stroke="#ffffff" stroke-width="2"/><text x="40" y="103" fill="#ffffff" font-size="12" font-family="Helvetica" font-weight="bold">ENTRY</text><line x1="40" y1="160" x2="560" y2="160" stroke="#ff5470" stroke-width="2" stroke-dasharray="4 3"/><text x="40" y="178" fill="#ff5470" font-size="12" font-family="Helvetica" font-weight="bold">STOP  (-1R risk)</text><line x1="40" y1="45" x2="560" y2="45" stroke="#22e06a" stroke-width="2" stroke-dasharray="4 3"/><text x="40" y="38" fill="#22e06a" font-size="12" font-family="Helvetica" font-weight="bold">TARGET  (+3R reward)</text><rect x="500" y="110" width="14" height="50" fill="#ff5470" fill-opacity="0.5"/><text x="520" y="140" fill="#ff5470" font-size="12" font-family="Helvetica" font-weight="bold">1</text><rect x="500" y="45" width="14" height="65" fill="#22e06a" fill-opacity="0.5"/><text x="520" y="80" fill="#22e06a" font-size="12" font-family="Helvetica" font-weight="bold">3</text><text x="180" y="200" fill="#ffffff" font-size="12" font-family="Helvetica" font-weight="bold">Risk 1 to make 3 - win half, still profit</text></svg></div>
+    <p class="cap">Risk 1 unit ("R") to make 2–3. Even winning half your trades, that's profitable over time.</p>
+    <ul><li><b>Stop loss</b> = where you exit if wrong (your 1R risk)</li><li><b>Target</b> = where you take profit (2R, 3R)</li><li><b>Size</b> = small &amp; fixed. Never risk a big chunk on one trade.</li></ul>
+    <div class="gls">💡 <b>The Green Light Special</b> calculates your stop, target, and exact size every trade — and the <b>firewall</b> locks you out after a bad day. Discipline, automated.</div>
   </div>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="sys"><span class="lbl">Part 2</span><h2>The Green Light Special</h2><p>Now you know the concepts. Here's the system that reads all 9 of them for you — live, on every candle.</p></div>
+
+<div class="mod t-green" id="m2">
+  <div class="mhead"><span class="emoji">🚦</span><div><div class="mnum">The system</div><h3>3 Lights. One Decision.</h3></div></div>
+  <div class="mbody">
+    <p>It works like a traffic light. Three checks must all agree before you click buy:</p>
+    <table>
+      <tr><th>Light</th><th>Checks (Lesson)</th><th>Green when…</th></tr>
+      <tr><td>① <b>Trend</b></td><td>direction (L3)</td><td>price + bigger trend agree, not chop</td></tr>
+      <tr><td>② <b>Momentum</b></td><td>overbought/oversold (L7)</td><td>not stretched against you</td></tr>
+      <tr><td>③ <b>Setup</b></td><td>the gap / pullback (L5–6)</td><td>a gap appeared and price tapped it</td></tr>
+    </table>
+    <div class="do">✅ All 3 green + the 🟢 <b>GO arrow</b> = take it. The ticket gives your stop &amp; size (L9).</div>
+    <div class="dont">🚫 Any light off, or "CHOP / STAND DOWN" = do nothing.</div>
+  </div>
+</div>
+
+<div class="mod t-gold" id="m3">
+  <div class="mhead"><span class="emoji">🟡</span><div><div class="mnum">The entry</div><h3>The Yellow Man &amp; the GO Arrow</h3></div></div>
+  <div class="mbody">
+    <div class="fig"><svg viewBox="0 0 600 240" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="240" rx="10" fill="#0a0e16"/><rect x="330" y="120" width="150" height="30" fill="#22e06a" fill-opacity="0.25" stroke="#22e06a"/><text x="334" y="115" fill="#22e06a" font-size="11" font-family="Helvetica">* LIMIT BUY box</text><line x1="58.0" y1="46" x2="58.0" y2="100" stroke="#ff5470" stroke-width="2"/><rect x="50" y="55" width="16" height="35" fill="#ff5470"/><line x1="118.0" y1="74" x2="118.0" y2="126" stroke="#ff5470" stroke-width="2"/><rect x="110" y="84" width="16" height="32" fill="#ff5470"/><line x1="178.0" y1="102" x2="178.0" y2="152" stroke="#ff5470" stroke-width="2"/><rect x="170" y="112" width="16" height="30" fill="#ff5470"/><line x1="238.0" y1="136" x2="238.0" y2="172" stroke="#ffc83d" stroke-width="2"/><rect x="230" y="146" width="16" height="16" fill="#ffc83d"/><line x1="298.0" y1="108" x2="298.0" y2="156" stroke="#22e06a" stroke-width="2"/><rect x="290" y="116" width="16" height="32" fill="#22e06a"/><line x1="358.0" y1="82" x2="358.0" y2="128" stroke="#22e06a" stroke-width="2"/><rect x="350" y="90" width="16" height="30" fill="#22e06a"/><line x1="418.0" y1="56" x2="418.0" y2="102" stroke="#22e06a" stroke-width="2"/><rect x="410" y="64" width="16" height="30" fill="#22e06a"/><line x1="478.0" y1="36" x2="478.0" y2="78" stroke="#22e06a" stroke-width="2"/><rect x="470" y="44" width="16" height="26" fill="#22e06a"/><line x1="538.0" y1="22" x2="538.0" y2="62" stroke="#22e06a" stroke-width="2"/><rect x="530" y="28" width="16" height="26" fill="#22e06a"/><text x="150" y="200" fill="#ffc83d" font-size="12" font-family="Helvetica">Yellow Man (flip)</text><line x1="238" y1="174" x2="238" y2="188" stroke="#ffc83d" stroke-width="1"/><polygon points="418,118 410,132 426,132" fill="#22e06a"/><text x="430" y="130" fill="#22e06a" font-size="12" font-family="Helvetica" font-weight="bold">GO = enter</text></svg></div>
+    <p class="cap">Gold candle flips → candles confirm color → price pulls back into the ⭐ gap → 🟢 GO arrow = enter.</p>
+    <ol class="steps"><li>🟡 <b>Yellow Man</b> = trend just turned. Get ready.</li><li>🟢 Candles turn green → looking to buy.</li><li>📦 Price pulls back into a <b>⭐ gap box</b> → wait.</li><li>🟢 <b>GO arrow prints</b> → enter.</li></ol>
+    <div class="dont">🚫 Never buy the gold candle itself — wait for the pullback + GO.</div>
+  </div>
+</div>
+
+<div class="mod t-purple" id="m4">
+  <div class="mhead"><span class="emoji">💰</span><div><div class="mnum">The exit</div><h3>Take Profit with the OSOB</h3></div></div>
+  <div class="mbody">
+    <div class="fig"><svg viewBox="0 0 600 200" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="200" rx="10" fill="#0a0e16"/><rect width="600" height="50" fill="#ff5470" fill-opacity="0.10"/><rect y="150" width="600" height="50" fill="#22e06a" fill-opacity="0.10"/><line x1="0" y1="50" x2="600" y2="50" stroke="#ff5470" stroke-width="1"/><line x1="0" y1="150" x2="600" y2="150" stroke="#22e06a" stroke-width="1"/><polyline points="20,110 70,80 110,52 150,48 190,70 250,108 310,140 360,168 400,170 450,138 510,96 560,78 590,88" fill="none" stroke="#ffffff" stroke-width="2.5"/><circle cx="150" cy="48" r="5" fill="#ffc83d"/><circle cx="360" cy="168" r="5" fill="#ffc83d"/><text x="200" y="38" fill="#ffc83d" font-size="11" font-family="Helvetica">EXIT BELL - take profit</text></svg></div>
+    <p class="cap">The bottom box: red top = your buy is tired · gold dots = take your money.</p>
+    <p>Ride the trade until the opposite gold candle flips, your trailing stop hits, or the <b>OSOB rings its gold exit bell</b> (Lesson 7).</p>
+  </div>
+</div>
+
+<div class="mod t-orange" id="m6">
+  <div class="mhead"><span class="emoji">⛔</span><div><div class="mnum">Most important</div><h3>When NOT to Trade &amp; What to Wait For</h3></div></div>
+  <div class="mbody">
+    <div class="box dont">🚫 No GO arrow · 🚫 "no clear trend" / CHOP · 🚫 buying on red candles · 🚫 chasing a move that ran · 🚫 fading the OSOB in a strong trend · 🚫 outside your hours or on big news · 🚫 revenge/FOMO</div>
+    <h4>What to WAIT for:</h4>
+    <div class="box do">✅ 15-min direction clear → ✅ a gold Yellow Man flips → ✅ price pulls back into a ⭐ box → ✅ all 3 lights green → ✅ the 🟢 GO arrow. <b>THEN you go.</b></div>
+    <div class="remember">⭐ A missed trade costs $0. A forced trade costs real money. There's always another setup tomorrow.</div>
+  </div>
+</div>
+
+<div class="one-liner">🟡 turn → 🟢 color → 📦 gap → 🟢 <b style="color:var(--green)">GO = buy</b> → 🏇 ride → 💰 gold dots = take profit</div>
+
+<div class="sell">
+  <h2>Stop reading 9 things on every candle.</h2>
+  <p>You just learned candlesticks, trends, support/resistance, pullbacks, gaps, overbought/oversold, sessions, and risk. Reading all of that <b>live, on every single candle</b>, is exhausting — you <b>will</b> miss good setups and force bad ones. The <b>Green Light Special</b> reads it all for you, every second, and tells you one thing: <b style="color:var(--green)">GO</b> or <b>wait</b>. Plus the exit timer, auto risk &amp; sizing, and the firewall that protects your account.</p>
+  <div><a href="index.html#pricing" class="cta">Get the Indicators — $300</a><a href="index.html" class="cta gold">See everything included</a></div>
+  <p style="margin-top:16px; font-size:13px; color:var(--dim);">One-time payment · lifetime access · this course is included free.</p>
+</div>
+
+<div class="mod t-green" id="truth">
+  <div class="mhead"><span class="emoji">🧠</span><div><div class="mnum">Read twice</div><h3>The Honest Truth</h3></div></div>
+  <div class="mbody">
+    <p>No tool wins every trade, and anyone promising "guaranteed profits" or an "8 out of 10 win rate" is <b>lying.</b> You make money the boring way: only clean setups, tiny losses, ride winners, never break the safety rules. The Green Light Special makes that automatic — but you still pull the trigger only on green and walk away when it says stop.</p>
+    <div class="do">🟢 The Yellow Man calls it. The Green Light says go. Trade the system — not your emotions.</div>
+  </div>
+</div>
 
 </div>
 
 <footer>
-  <p>For educational purposes only · Trading futures involves substantial risk of loss · Not financial advice · No result is guaranteed · Trade only with money you can afford to lose.</p>
+  <p>For educational purposes only · Trading forex &amp; futures involves substantial risk of loss · Not financial advice · No result is guaranteed · Trade only with money you can afford to lose.</p>
   <p style="margin-top:8px;">© 2026 The Green Light Special · "Green weeks, not green days."</p>
 </footer>
 
